@@ -187,7 +187,7 @@ private fun AssistantScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Brush.verticalGradient(listOf(Color(0xFF111A31), Night, Color(0xFF090D1B))))
-            .padding(horizontal = 18.dp, vertical = 14.dp)
+            .padding(horizontal = 20.dp, vertical = 18.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -211,15 +211,15 @@ private fun AssistantScreen(
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF18243A))
+            shape = RoundedCornerShape(30.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFF17243C))
         ) {
             Column(Modifier.padding(18.dp)) {
-                Text("YOUR AI SPACE", color = Muted, fontSize = 10.sp, letterSpacing = 2.sp)
+                Text("●  SYSTEM ONLINE  /  LOCAL MODE", color = Cyan, fontSize = 10.sp, letterSpacing = 1.5.sp)
                 Spacer(Modifier.height(8.dp))
-                Text("What can I help you with?", fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                Text("Your AI command center", fontSize = 25.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(6.dp))
-                Text("Chat, speak, or use your camera.", color = Muted, fontSize = 13.sp)
+                Text("CHAT  /  VOICE  /  VISION", color = Violet, fontSize = 12.sp, letterSpacing = 1.sp)
             }
         }
 
@@ -356,13 +356,13 @@ private fun MessageBubble(message: ChatMessage) {
 private fun demoReply(question: String): String {
     val normalized = question.lowercase(Locale.ROOT)
     return when {
-        normalized.contains("hello") || normalized.contains("hi") || normalized.contains("namaste") ->
+        normalized.contains("hello") || normalized == "hi" || normalized.contains("namaste") ->
             "Hello! Great to hear from you. What would you like to explore today?"
         normalized.contains("your name") || normalized.contains("who are you") ->
             "I'm Dipesh AI Assistant. This starter app has chat, voice input, spoken replies, and permission-based camera capture."
         normalized.contains("time") ->
             "I can help with that once a live AI service is connected. This starter version works locally and does not call an AI API yet."
         else ->
-            "I received your message: \"$question\". I'm currently running in demo mode. Connect a trusted AI backend to enable intelligent answers."
+            "Message received: \"$question\". I'm currently running in demo mode. Connect a trusted AI backend to enable intelligent answers."
     }
 }
